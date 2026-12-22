@@ -3,6 +3,7 @@ const STAGES = [
   'PasteNewCode_STEP0',
   'PasteNewCode_STEP1',
   'PasteNewCode_STEP2A',
+  'PasteNewCode_STEP2B',
   'PasteNewCode_STEP2C',
   'PasteNewCode_STEP3',
   'PasteNewCode_STEP4A',
@@ -23,7 +24,7 @@ export default function App() {
           RL4CO.ipynb
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-          Combined Colab notebook assembled verbatim from all 11 stages in{' '}
+          Combined Colab notebook assembled verbatim from all 12 stages in{' '}
           <span className="text-neutral-200 font-mono text-xs">synchrotokyo-reasoning/docs</span>.
         </p>
 
@@ -44,7 +45,7 @@ export default function App() {
           >
             Download RL4CO.ipynb
           </a>
-          <span className="text-xs text-neutral-500">51,750 lines · 11 code cells</span>
+          <span className="text-xs text-neutral-500">62,003 lines · 12 code cells</span>
         </div>
       </div>
     </main>
