@@ -1,0 +1,259 @@
+{
+  "step": "3",
+  "logic_version": "V9_GOSEND_COURIER_HUB_WALK_PT_RESERVE_MODE_NEUTRAL",
+  "cbd_scope_signature": "fc49256d3a2377078f240cd27f4c638c59404221e5cde9725bd02a3bd8bb5b90",
+  "step2m_run_signature": "fc4f88e33cf7776b",
+  "road_release_schema": "ROAD_OD_OPERATING_PERIOD_V1",
+  "aggregate_capacity_feasibility_certified": false,
+  "global_transport_infeasibility_proven": false,
+  "status": "COMPLETE_FULL_PRODUCTION_CERTIFIED",
+  "run_signature": "0d2190f3673f38d7e0ebe7d24a8ebb9f81698f08ae67dc9b2012328d5e1e872b",
+  "created_at": "2026-12-16T10:53:36",
+  "runtime_seconds": 4038.425055742264,
+  "run_mode": "PRODUCTION",
+  "run_full_production": true,
+  "full_production_certified": true,
+  "force_rerun": false,
+  "service_date": "2025-03-12",
+  "release_epochs": [
+    "2025-03-12 07:00:00",
+    "2025-03-12 07:30:00",
+    "2025-03-12 08:00:00",
+    "2025-03-12 08:30:00",
+    "2025-03-12 09:00:00",
+    "2025-03-12 09:30:00",
+    "2025-03-12 10:00:00",
+    "2025-03-12 10:30:00",
+    "2025-03-12 11:00:00",
+    "2025-03-12 11:30:00",
+    "2025-03-12 12:00:00",
+    "2025-03-12 12:30:00",
+    "2025-03-12 13:00:00",
+    "2025-03-12 13:30:00",
+    "2025-03-12 14:00:00",
+    "2025-03-12 14:30:00",
+    "2025-03-12 15:00:00",
+    "2025-03-12 15:30:00",
+    "2025-03-12 16:00:00",
+    "2025-03-12 16:30:00"
+  ],
+  "transport_arrival_cutoff": "17:00:00",
+  "express_service_hours": 4,
+  "universe_od_company_groups": 270,
+  "selected_od_company_groups": 270,
+  "processed_od_company_groups": 270,
+  "universe_parcel_cohorts": 5400,
+  "run_parcel_cohorts": 5400,
+  "input_contract": {
+    "step2m_run_signature": "fc4f88e33cf7776b",
+    "cbd_scope_signature": "fc49256d3a2377078f240cd27f4c638c59404221e5cde9725bd02a3bd8bb5b90",
+    "manifest_sha256": "13111e2f221d162616dceab387ceae36ab140f093cda1c6181080900aaf750b3",
+    "completion_sha256": "8fe36f1d13005fd83d3f729305bd90ef1cb1ed8478e870c2a7dca7f085590a55",
+    "boundary_sha256": "8d6cc15f23baa787830883771066e2623706e3df5b468914cf9a0baf0ecedc7b",
+    "files": {
+      "routes": {
+        "path": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/TrainGeometryRuns/502f12e0b6021b90e70f222d/Step2MFinalRouteGeneration/runs/586d39849ede3baa12809a03/Step2MFinalRoutes.parquet",
+        "sha256": "c339cb95dd0812d2a2e452b4af8d95058f06da1b946d50b6889fa0aaa04159f6"
+      },
+      "legs": {
+        "path": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/TrainGeometryRuns/502f12e0b6021b90e70f222d/Step2MFinalRouteGeneration/runs/586d39849ede3baa12809a03/Step2MFinalRouteLegs.parquet",
+        "sha256": "9c942c2305f511d8a694977c2b5466dbc1de5f6c15f74618f0a1b391695349c1"
+      },
+      "pt_segments": {
+        "path": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/TrainGeometryRuns/502f12e0b6021b90e70f222d/Step2MFinalRouteGeneration/runs/586d39849ede3baa12809a03/Step2MFinalPTTripSegments.parquet",
+        "sha256": "435fafc6c9f4c5f133b7b0ee3556ef2a5f065490d7a5443aded6c68568b2dff1"
+      },
+      "zero_connections": {
+        "path": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/TrainGeometryRuns/502f12e0b6021b90e70f222d/Step2MFinalRouteGeneration/runs/586d39849ede3baa12809a03/Step2MFinalZeroTimeConnections.parquet",
+        "sha256": "1ed344067c754484a6c0886d75701396ea37dbf4c089274ae816ab6468fb095c"
+      },
+      "road_coverage": {
+        "path": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/TrainGeometryRuns/502f12e0b6021b90e70f222d/Step2MFinalRouteGeneration/runs/586d39849ede3baa12809a03/Step2MRoadReleaseCoverageAudit.parquet",
+        "sha256": "264ffac4662888bc3052d111504421176092d88f67aaec699b027575e38c3227"
+      },
+      "pt_coverage": {
+        "path": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/TrainGeometryRuns/502f12e0b6021b90e70f222d/Step2MFinalRouteGeneration/runs/586d39849ede3baa12809a03/Step2MPTWindowCoverageAudit.parquet",
+        "sha256": "f553d7201d36b88456715a00583109a35240637f262ba62a6641b5adf956a872"
+      },
+      "lineage": {
+        "path": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/TrainGeometryRuns/502f12e0b6021b90e70f222d/Step2MFinalRouteGeneration/runs/586d39849ede3baa12809a03/Step2MRouteLineage.parquet",
+        "sha256": "912b15eb3aca7011819807b3b5bce9f997c2b6462ba131767d2c1f1a377f948d"
+      },
+      "pudo_station_metadata": {
+        "path": "/content/drive/MyDrive/PhDStage1Colab/3. DataForParcels/2. PUDOClustersGroupingListRev.csv",
+        "sha256": "bb924d0f6ad65178e9ce765f03de73f0fe3841fd0f05554d44ad483461fa2524"
+      }
+    },
+    "demand_policy": "INHERITED_CBD_OD_SHARES; CARRIER_TOTALS_FROM_WARD_PARCEL_V2_L4_WITHIN_3_WARDS; TWENTY_COMMON_READY_TIME_COHORTS; NO_REDISTRIBUTION",
+    "demand_basis": {
+      "label": "WARD_PARCEL_V2_L4_WITHIN_3_WARDS",
+      "source": "docs/wardparcelreasoning.md v2, Level 4 daily table, within-3 /day",
+      "full_scope": true,
+      "carriers": {
+        "YAMATO": {
+          "demand_column": "daily_parcels_yamato",
+          "step2a_daily_total": 4807.0,
+          "target_daily_total": 4807.0,
+          "scale_factor": 1.0,
+          "input_daily_sum": 4807.0,
+          "scaled_daily_sum": 4807.0
+        },
+        "SAGAWA": {
+          "demand_column": "daily_parcels_sagawa",
+          "step2a_daily_total": 2672.0,
+          "target_daily_total": 2672.0,
+          "scale_factor": 1.0,
+          "input_daily_sum": 2672.0000000000005,
+          "scaled_daily_sum": 2672.0000000000005
+        },
+        "JPPOST": {
+          "demand_column": "daily_parcels_jppost",
+          "step2a_daily_total": 2275.0,
+          "target_daily_total": 2275.0,
+          "scale_factor": 1.0,
+          "input_daily_sum": 2275.0,
+          "scaled_daily_sum": 2275.0
+        }
+      }
+    },
+    "operating_road_api": {
+      "path": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step2DConventionalRoutes/Step2DATimedOperatingPeriodAPI.py",
+      "sha256": "ae6e522dc663bc76a792ea40c05c115159b2e9efe98d7a4d38e3b05d55344378"
+    }
+  },
+  "road_release_times": [
+    "08:00:00",
+    "14:00:00"
+  ],
+  "road_operating_periods": {
+    "ROAD_RELEASE_0800": {
+      "start_hour": 8,
+      "arrival_end_hour_exclusive": 12
+    },
+    "ROAD_RELEASE_1400": {
+      "start_hour": 14,
+      "arrival_end_hour_exclusive": 16
+    }
+  },
+  "road_actual_dispatch_revalidation_required": true,
+  "road_operating_period_query_audit": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3RoadOperatingPeriodQueryAudit.parquet",
+  "candidate_search_exhaustive": false,
+  "search_counts": {
+    "states_expanded": 660195,
+    "road_dispatch_checks": 2411244,
+    "road_operating_period_certified_feasible": 37412,
+    "flexible_options_truncated": 0,
+    "per_node_states_truncated": 3051309,
+    "beam_states_truncated": 775797,
+    "beam_pt_states_reserved": 9387,
+    "complete_pt_journeys_found": 457491,
+    "complete_road_journeys_found": 222357,
+    "kept_pt_journeys": 11048,
+    "kept_road_journeys": 13951,
+    "complete_candidates_not_retained": 654849,
+    "partial_candidates_not_retained": 4762200,
+    "road_operating_period_certified_rejected": 1238
+  },
+  "journey_search_policy": {
+    "method": "ORIGINAL_ORDER",
+    "training_cohorts": 0
+  },
+  "parameters": {
+    "pudo_handling_min": 15.0,
+    "hub_handling_min": 40.0,
+    "hub_pudo_walk_carried_by": "PASSENGER",
+    "walk_speed_kmh": 4.7,
+    "beam_width_per_depth": 80,
+    "beam_pt_reserve": 20,
+    "max_pt_journeys_per_cohort": 3,
+    "nearby_walk_max_network_distance_m": 500.0,
+    "nearby_walk_max_time_min": 10.0,
+    "minimum_walk_duration_min": 1.0,
+    "van_capacity": 707.0,
+    "truck_capacity": 5105.0,
+    "bus_segment_capacity": 10.0,
+    "train_segment_capacity": 200.0,
+    "conventional_dispatch_interval_min": 30,
+    "max_movements_per_journey": 3,
+    "max_complete_journeys_per_cohort": 5,
+    "max_partial_journeys_per_cohort": 2,
+    "no_dispatch_options_per_cohort": 1,
+    "max_passenger_pt_components": 1
+  },
+  "scenarios": {
+    "S1": {
+      "access_regime": "A_COMPANY_HUBS_SHARED_PUDOS",
+      "allow_multimodal": false,
+      "multimodal_target_share": 0.0
+    },
+    "S2": {
+      "access_regime": "B_SHARED_HUBS_SHARED_PUDOS",
+      "allow_multimodal": false,
+      "multimodal_target_share": 0.0
+    },
+    "S3": {
+      "access_regime": "A_COMPANY_HUBS_SHARED_PUDOS",
+      "allow_multimodal": true,
+      "multimodal_target_share": 0.1
+    },
+    "S4": {
+      "access_regime": "B_SHARED_HUBS_SHARED_PUDOS",
+      "allow_multimodal": true,
+      "multimodal_target_share": 0.1
+    },
+    "S5": {
+      "access_regime": "A_COMPANY_HUBS_SHARED_PUDOS",
+      "allow_multimodal": true,
+      "multimodal_target_share": 0.15
+    },
+    "S6": {
+      "access_regime": "B_SHARED_HUBS_SHARED_PUDOS",
+      "allow_multimodal": true,
+      "multimodal_target_share": 0.15
+    },
+    "S7": {
+      "access_regime": "A_COMPANY_HUBS_SHARED_PUDOS",
+      "allow_multimodal": true,
+      "multimodal_target_share": 0.2
+    },
+    "S8": {
+      "access_regime": "B_SHARED_HUBS_SHARED_PUDOS",
+      "allow_multimodal": true,
+      "multimodal_target_share": 0.2
+    }
+  },
+  "outputs": {
+    "run_folder": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION",
+    "cohorts": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3AParcelCohorts.parquet",
+    "node_eligibility": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3BNodeEligibility.csv",
+    "cluster_facility_mapping": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3BClusterFacilityMapping.csv",
+    "movement_library": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3CMovementLibrary.parquet",
+    "movement_route_audit": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3CMovementRouteAudit.csv",
+    "movement_zero_time_connections": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3CMovementZeroTimeConnections.parquet",
+    "input_road_release_coverage": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3InputRoadReleaseCoverageAudit.parquet",
+    "input_pt_window_coverage": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3InputPTWindowCoverageAudit.parquet",
+    "fleet": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3Fleet.csv",
+    "run_group_selection": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3RunGroupSelection.csv",
+    "journeys": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3FeasibleJourneys.parquet",
+    "journey_movements": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3JourneyMovements.parquet",
+    "node_occupancy": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3NodeOccupancyCoefficients.parquet",
+    "pt_segment_use": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3PTSegmentUseCoefficients.parquet",
+    "vehicle_use": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3VehicleUseCoefficients.parquet",
+    "audit": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/PRODUCTION/Step3Audit.csv",
+    "production_certificate": "/content/drive/MyDrive/PhDStage1Colab/0. TestRL4CO/Step2Full-RL4CO-AttentionRollout/Step3ParcelFeasibility/Baseline/Step3FullProductionCertification.json"
+  },
+  "implementation_notes": [
+    "Nearby passenger Hub-PUDO walking uses Step 2 road-network distance as a proxy.",
+    "The single no-dispatch fallback remains at the abstract origin demand cluster and consumes no logistics-facility capacity.",
+    "Time-only GTFS values are deterministically attached to the authoritative service date."
+  ],
+  "allocation_output_sha256": {
+    "cohorts": "4db3c6abfa029fd9d8f163c3ce078480e9dbd684b5a0a013c1e11ca25df7315c",
+    "journeys": "b7854631c1fe5d2eef5c2698eef65a3bb6d8e96f6051fe10ff7f9970dbdf3e11",
+    "journey_movements": "38fcf1fb8776cccee9e2581eb84a97aad0b0d0a821a5c5ba2f4a4114e90256f5",
+    "node_occupancy": "7af51fbada377a168fb8342da2b719fc66055ff6798d3552e53c7e5a8f802313",
+    "pt_segment_use": "b8258faf6cbe9e6ee9f57e9573412797d8430874907512b23c036a363f4465b9",
+    "vehicle_use": "31d082611b12d14020b9f365504105404ebacbe049565c77bf10f2f3a0123103",
+    "audit": "e814dd5630a28ee00d88fc00f3cd63df6f6291ab000b1640952c1d10cae41a8e"
+  }
+}
