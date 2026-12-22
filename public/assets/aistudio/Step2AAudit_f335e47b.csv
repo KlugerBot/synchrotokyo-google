@@ -1,0 +1,41 @@
+﻿section,metric,value,expected,status,detail
+CBD_DEMAND,source_input_signature,12c1fc111609166b65672642c215740058a8d5ec9615327d6b762750e8e2d56a,ORIGINAL_OD_AND_CLUSTER_CENTRE_FILES,PASS,
+CBD_SCOPE,confirmed_stop_id_collision_repairs,64,PER_ROW_COORDINATES; SOURCE_UNCHANGED,PASS,
+CBD_DEMAND,source_od_pairs,90,SPATIALLY_FILTERED; STABLE_SOURCE_IDS,PASS,
+CBD_DEMAND,retained_od_pairs,90,SPATIALLY_FILTERED; STABLE_SOURCE_IDS,PASS,
+CBD_DEMAND,excluded_od_pairs,0,SPATIALLY_FILTERED; STABLE_SOURCE_IDS,PASS,
+CBD_DEMAND,source_endpoints,10,SPATIALLY_FILTERED; STABLE_SOURCE_IDS,PASS,
+CBD_DEMAND,retained_endpoints,10,SPATIALLY_FILTERED; STABLE_SOURCE_IDS,PASS,
+CBD_DEMAND,cross_ward_od_pairs_retained,66,SPATIALLY_FILTERED; STABLE_SOURCE_IDS,PASS,
+CBD_SCOPE,ward_count,3,3,PASS,
+CBD_SCOPE,operators,"BusToei,JREast,ToeiLine,TokyoMetro","BusToei,JREast,ToeiLine,TokyoMetro",PASS,
+CBD_SCOPE,outside_access_stops_selected,0,0,PASS,
+CBD_SCOPE,active_inside_access_candidates,685,ACTIVE_BOARDABLE_INSIDE_STOPS,PASS,
+CBD_SCOPE,active_outside_context_stops,1689,RETAINED_CONTEXT; NEVER_FACILITY_ACCESS,PASS,
+CBD_ROADS,road_nodes,70238,FRESH_STEP1_INPUT,PASS,
+CBD_ROADS,road_edges,80232,FRESH_STEP1_INPUT,PASS,
+CBD_ROADS,road_boundary_verification,NODES_AND_REFERENCES_ONLY; FULL_OSM_GEOMETRY_ENFORCEMENT_PENDING_2C,FRESH_STEP1_INPUT,PASS,
+CBD_ROADS,road_nodes_sha256,ffa72c2b7c8d52f2b08a8d2409af8c094ba4d74090b3b29128cdc3bdcb873c0d,FRESH_STEP1_INPUT,PASS,
+CBD_ROADS,road_edges_sha256,3ed97354453befd91af26de285162cb930628c3c3e95011fcefefd10a673cc55,FRESH_STEP1_INPUT,PASS,
+INPUT,lsp_hub_count,89,AUTHORITATIVE_STEP1_COUNT,PASS,Historical reference 419; no 419-hub requirement.
+INPUT,pudo_locker_count,49,AUTHORITATIVE_STEP1_COUNT,PASS,Historical reference 1233.
+INPUT,od_pair_count,90,90,PASS,
+INPUT,od_endpoint_count,10,10,PASS,
+MAPPING,mapped_physical_node_count,138,138,PASS,
+MAPPING,physical_facilities_retained_without_demand_mapping,0,EXCLUDED_CLUSTER_DEMAND_NOT_REINTRODUCED,PASS,
+MAPPING,pudo_exact_cluster_mapping_count,49,49,PASS,
+ACCESS,radius_compliance,631,ALL <=500 m,PASS,
+ACCESS,train_maximum_alternatives,2,2,PASS,
+ACCESS,bus_maximum_alternatives,3,3,PASS,
+DATE,gtfs_feeds_with_representative_date,4,4,PASS,
+VEHICLES,selected_profile_count,2,2,PASS,
+VEHICLES,TRUCK_rated_payload_kg,8540.0,SELECTED_BROCHURE_CONFIGURATION,PASS,
+VEHICLES,TRUCK_routing_gross_weight_kg,14000.0,CONSERVATIVE_BROCHURE_STANDARD_BAND_UPPER_BOUND,PASS,Brochure/model reference; not an individual registered certificate.
+VEHICLES,TRUCK_is_hgv,True,True,PASS,
+VEHICLES,VAN_rated_payload_kg,250.0,SELECTED_BROCHURE_CONFIGURATION,PASS,
+VEHICLES,VAN_routing_gross_weight_kg,1460.0,BROCHURE_FOUR_OCCUPANT_CONFIGURATION,PASS,Brochure/model reference; not an individual registered certificate.
+VEHICLES,VAN_is_hgv,False,False,PASS,
+POLICY,conditional_road_access_required,True,True,PASS,Enforcement pending in revised downstream steps.
+POLICY,preserve_permitted_small_street_components,True,True,PASS,A small component alone must not remove legal road permission.
+POLICY,total_walk_cap,NONE,PER_LEG_ONLY,PASS,
+EXECUTION,physical_cross_product_materialized,False,False,PASS,
