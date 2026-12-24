@@ -5054,7 +5054,7 @@ def v_load_run(base_dir, run_mode):
     v_require(run_dir.name == mode and manifest.get("run_mode") == mode,
               "Step 3 mode/folder mismatch; TEST and PRODUCTION cannot be mixed")
     expected_status = "COMPLETE_TEST_MODE" if mode == "TEST" else "COMPLETE_FULL_PRODUCTION_CERTIFIED"
-    v_require(manifest.get("status") == expected_status and manifest.get("logic_version") == "V9_GOSEND_COURIER_HUB_WALK_PT_RESERVE_MODE_NEUTRAL",
+    v_require(manifest.get("status") == expected_status and manifest.get("logic_version") == "V10_MODE_SEPARATED_BEAM_PT_CAP8_CLEAN_OVERWRITE",
               "Run the revised, completed Step 3 cell first")
     policy = json.loads((run_dir / "Step3InputContract.json").read_text(encoding="utf-8"))
     contract = manifest["input_contract"]

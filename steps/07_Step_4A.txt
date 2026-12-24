@@ -87,7 +87,8 @@ def restore_step3_pools(project, screening_arms, scope, full):
             path = root / mode / manifest_name
             try:
                 saved = read_json(path)
-                if (saved.get("logic_version") != "V9_GOSEND_COURIER_HUB_WALK_PT_RESERVE_MODE_NEUTRAL"
+                # Match the updated Step 3 V10 logic_version so Step 4A/4B/4C/4D resume cleanly after a Colab disconnect.
+                if (saved.get("logic_version") != "V10_MODE_SEPARATED_BEAM_PT_CAP8_CLEAN_OVERWRITE"
                         or saved.get("run_mode") != mode or saved.get("journey_search_policy", {}).get("method") != policy):
                     raise ValueError("saved pool uses different Step 3 settings")
                 signature = saved["run_signature"]
