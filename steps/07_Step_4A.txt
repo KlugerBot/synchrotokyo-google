@@ -529,7 +529,7 @@ def load_bus_boardings4():
             # Normalize NFKC and strip parenthetical notes like "(T01)", branch letters (甲/乙/丙/丁),
             # depot/turnback tags (出入/折返/直行/深夜), and hyphenated sub-route numbers (都05-1).
             cleaned = unicodedata.normalize("NFKC", str(value)).strip()
-            cleaned = re.sub(r"[\(（][^\)）]*[\)）]", "", cleaned).strip()
+            cleaned = re.sub(r"[(（][^）)]*[)）]", "", cleaned).strip()
             if norm4(cleaned) in published_codes:
                 return norm4(cleaned)
             for pattern in (

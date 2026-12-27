@@ -11,6 +11,6 @@ Each .txt file contains the exact Python code for the corresponding cell in RL4C
 - 06_Step_3.txt    [Updated  ] ( 7244 lines,   419.0 KB)
 - 07_Step_4A.txt   [Updated  ] (  663 lines,    48.5 KB)
 - 08_Step_4B.txt   [Updated  ] (  421 lines,    44.7 KB)
-- 09_Step_4C.txt   [Updated  ] (  752 lines,    82.2 KB)
-- 10_Step_4D.txt   [Updated  ] (  568 lines,   112.7 KB)
+- 09_Step_4C.txt   [Updated  ] (  764 lines,    83.1 KB)
+- 10_Step_4D.txt   [Updated  ] (  568 lines,   113.6 KB)
 - 11_Results.txt   [Updated  ] (  622 lines,    34.5 KB)
