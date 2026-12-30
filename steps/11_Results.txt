@@ -25,6 +25,7 @@ SCENARIO_TO_PLOT = "S3"
 PARTICIPATION_TO_PLOT = 0.02
 METHOD_FOR_SCENARIOS = "milp_cold"
 SAVE_FIGURES = True  # Saves figures to Step4/Results/figures/.
+OVERWRITE_COMBINED_RESULTS = True  # Clears stale Step4/Results/*_all_pools.csv & rebuilds from fresh per-pool folders.
 # S3-S8 cases shown in plots and paired comparisons. The cases without a PT target
 # are the main PT result; the target cases stay as a check (they are infeasible so far).
 PT_CASE_KIND = "diagnostic_no_target"
@@ -132,7 +133,7 @@ def choose_run_report():
     return root if root.is_dir() else None
 
 
-def pool_table(filename):
+def pool_table(filename, quiet=False):
     parts = []
     for pool in POOLS:
         folder = plot_dir_report(pool)
@@ -141,13 +142,91 @@ def pool_table(filename):
         # Step 4A writes its input profile before the run configuration.
         if (filename != "cohort_profile.csv" and path.is_file() and config.is_file()
                 and path.stat().st_mtime_ns < config.stat().st_mtime_ns):
-            print(f"{pool}: {filename} predates the saved run configuration.")
+            if not quiet:
+                print(f"{pool}: {filename} predates the saved run configuration.")
             continue
         frame = read_report(path)
         if not frame.empty:
             frame["pool"] = pool
             parts.append(frame)
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
+def rebuild_step4_results_exports():
+    if not OVERWRITE_COMBINED_RESULTS or run_report is None or not run_report.is_dir():
+        return
+    results_dir = run_report / "Results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    # Remove any old/stale combined CSV exports first so pre-fix files can never linger.
+    combined_names = (
+        "scenario_feasibility.csv",
+        "target_shortfalls.csv",
+        "benchmark.csv",
+        "matched_service_comparison.csv",
+    )
+    stale_files = [name.replace(".csv", "_all_pools.csv") for name in combined_names] + ["pt_ceiling_no_target.csv"]
+    for fname in stale_files:
+        target = results_dir / fname
+        if target.is_file():
+            target.unlink()
+    if SAVE_FIGURES:
+        figures_dir = results_dir / "figures"
+        if figures_dir.is_dir():
+            for old_png in figures_dir.glob("*.png"):
+                old_png.unlink()
+
+    def write_atomic_csv(frame, destination):
+        tmp = destination.with_suffix(destination.suffix + ".tmp")
+        frame.to_csv(tmp, index=False)
+        tmp.replace(destination)
+
+    rebuilt = {}
+    written_files = []
+    for name in combined_names:
+        frame = pool_table(name, quiet=True)
+        if not frame.empty:
+            out_path = results_dir / name.replace(".csv", "_all_pools.csv")
+            write_atomic_csv(frame, out_path)
+            rebuilt[name] = frame
+            written_files.append(f"{out_path.name} ({len(frame):,} rows)")
+
+    shortfalls_all = rebuilt.get("target_shortfalls.csv", pd.DataFrame())
+    if not shortfalls_all.empty:
+        probe = (shortfalls_all["relaxation"].notna() if "relaxation" in shortfalls_all
+                 else pd.Series(False, index=shortfalls_all.index))
+        ceiling_columns = [
+            "pool", "scenario", "participation", "whole_demand", "original_pt_target", "best_audited_pt",
+            "certified_max_pt", "pt_ceiling_share_of_demand", "certified_target_shortfall",
+            "expected_carriers", "carrying_opportunities", "carrying_opportunities_bus",
+            "carrying_opportunities_train", "carrying_opportunities_bus_train", "status",
+        ]
+        ceiling = shortfalls_all.loc[~probe, [c for c in ceiling_columns if c in shortfalls_all]]
+        ceiling_path = results_dir / "pt_ceiling_no_target.csv"
+        write_atomic_csv(ceiling, ceiling_path)
+        written_files.append(f"{ceiling_path.name} ({len(ceiling):,} rows)")
+
+    if written_files:
+        print(f"Overwrote {results_dir}: " + " | ".join(written_files))
+    else:
+        print(f"Cleared stale files in {results_dir}; no fresh per-pool Step 4D CSVs found yet.")
+
+    bench_all = rebuilt.get("benchmark.csv", pd.DataFrame())
+    if not bench_all.empty:
+        pools_found = sorted(bench_all["pool"].dropna().unique().tolist())
+        missing_pools = [p for p in POOLS if p not in pools_found]
+        rates_found = sorted(
+            round(100.0 * float(r), 2) for r in bench_all["participation"].dropna().unique() if float(r) > 0
+        ) if "participation" in bench_all else []
+        rl_rows = bench_all[bench_all["method"].astype(str).str.lower().eq("rl4co")] if "method" in bench_all else pd.DataFrame()
+        max_rl_partial = (
+            int(pd.to_numeric(rl_rows["partial"], errors="coerce").fillna(0).max())
+            if ("partial" in rl_rows and not rl_rows.empty) else 0
+        )
+        print(f"Verified Step 4D exports | pools: {pools_found} | rates (%): {rates_found} | max RL4CO partial: {max_rl_partial}")
+        if missing_pools:
+            print(f"WARNING: missing fresh benchmark.csv for pool(s): {missing_pools} (re-run Step 4D to finish them).")
+        if 10.0 not in rates_found or max_rl_partial > 0:
+            print("WARNING: one or more Step4/<pool>/benchmark.csv files still look pre-fix (missing 10% rate or RL4CO partial > 0).")
 
 
 def label_cases(frame):
@@ -614,6 +693,7 @@ if run_report is None:
 else:
     print(f"Step 4 run: {run_report}")
     print("Journey pool names give the Step 2 screening method followed by the Step 3 construction method.")
+    rebuild_step4_results_exports()
     passenger_and_training_report()
     feasibility_report()
     audited_allocations = allocation_report()
